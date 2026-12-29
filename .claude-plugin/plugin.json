@@ -1,7 +1,7 @@
 {
   "name": "authzero",
   "displayName": "AuthZero",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Add sign-in to an application, protect an MCP server, and find out who can reach what in your AuthZero tenants.",
   "author": { "name": "AuthZero", "email": "isroil@authzero.dev", "url": "https://authzero.dev" },
   "homepage": "https://developers.authzero.dev/claude-plugin",

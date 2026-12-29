@@ -16,7 +16,7 @@ The MCP server is an OAuth resource server. AuthZero is its authorization server
    - https://developers.authzero.dev/tokens.md for the check
    - https://developers.authzero.dev/client-metadata.md for which clients may connect
 
-If the documentation and this skill disagree, the documentation is right.
+The documentation is newer than this skill: take addresses, names and values from it.
 
 This is for a server that is reached over HTTP. A server over stdio runs with the rights of the person who started it and needs none of this.
 

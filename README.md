@@ -32,7 +32,7 @@ Claude chooses the skill by itself. To start one yourself, type `/authzero:` and
 - Seven tools only read. Three can change something, and each change waits until you confirm it on a page of AuthZero.
 - No tool returns a password, a secret, a token or a key.
 - What the tools return goes into your conversation with Claude. This can include names and email addresses of your users.
-- Every call is recorded in the security events of the tenant.
+- Every call is recorded in the security events of the tenant and kept for 30 days. The [privacy page](https://authzero.dev/privacy) says the rest.
 
 To end the access, open [your account](https://console.authzero.dev/account) and withdraw it there. Removing the plugin from Claude does not end it.
 

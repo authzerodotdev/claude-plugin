@@ -17,7 +17,7 @@ AuthZero hosts the sign-in pages. The application sends the browser there and ge
    - https://developers.authzero.dev/oauth.md for every parameter and error
    - https://developers.authzero.dev/tokens.md for the check in an API
 
-If the documentation and this skill disagree, the documentation is right.
+The documentation is newer than this skill: take addresses, names and values from it.
 
 ## 2. Settle three things
 

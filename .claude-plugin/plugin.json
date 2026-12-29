@@ -1,0 +1,14 @@
+{
+  "name": "authzero",
+  "displayName": "AuthZero",
+  "version": "0.1.0",
+  "description": "Add sign-in to an application, protect an MCP server, and find out who can reach what in your AuthZero tenants.",
+  "author": { "name": "AuthZero", "email": "isroil@authzero.dev", "url": "https://authzero.dev" },
+  "homepage": "https://developers.authzero.dev/claude-plugin",
+  "repository": "https://github.com/authzerodotdev/claude-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["authentication", "authorization", "oauth", "openid-connect", "mcp", "sso", "security", "agents"],
+  "icon": "./logo.png",
+  "documentationUrl": "https://developers.authzero.dev/claude-plugin",
+  "supportUrl": "https://developers.authzero.dev/errors"
+}

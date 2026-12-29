@@ -1,0 +1,13 @@
+{
+  "name": "authzero",
+  "owner": { "name": "AuthZero", "email": "isroil@authzero.dev" },
+  "metadata": { "description": "Plugins by AuthZero" },
+  "plugins": [
+    {
+      "name": "authzero",
+      "source": "./",
+      "description": "Add sign-in to an application, protect an MCP server, and find out who can reach what in your AuthZero tenants.",
+      "category": "security"
+    }
+  ]
+}

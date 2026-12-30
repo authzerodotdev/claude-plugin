@@ -1,3 +1,5 @@
+<a href="https://authzero.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/authzerodotdev/authzerodotdev/main/logo-light.png"><img src="https://raw.githubusercontent.com/authzerodotdev/authzerodotdev/main/logo-dark.png" alt="AuthZero" width="228"></picture></a>
+
 # AuthZero for Claude
 
 This plugin connects Claude to [AuthZero](https://authzero.dev) and teaches it five jobs. AuthZero signs people in, decides what they and their AI agents may do, and records what looks wrong.

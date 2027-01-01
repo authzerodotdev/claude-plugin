@@ -22,12 +22,12 @@ This is for a server that is reached over HTTP. A server over stdio runs with th
 
 ## 2. Settle the identifier and the scopes
 
-- **The identifier is the address that clients connect to,** path included, without a slash at the end: `https://mcp.example.com/mcp`. It becomes `aud` in every token and can never be changed. Confirm it with the person before you register it. It is always `https`, so for work on their own computer they need an address that leads there, such as a tunnel, registered in a tenant of the type `development`.
+- **The identifier is the address that clients connect to,** path included, without a slash at the end: `https://mcp.example.com/mcp`. It becomes `aud` in every token and can never be changed. Confirm it with the person before you register it. It is always `https`, so for work on their own computer they need an address that leads there, such as a tunnel, registered in an application of the type `development`.
 - **Few scopes, by effect.** One for reading and one for changing, for example `documents:read` and `documents:write`, is a good start. Write down which tool needs which.
 
 ## 3. Register it
 
-Call `create` with `api`: the identifier, a name, the scopes and `mcp_server: true`. A person confirms on a page of AuthZero. Show them the address, wait, then call again with exactly the same details. `get_overview` has the names of the tenants.
+Call `create` with `api`: the identifier, a name, the scopes and `mcp_server: true`. A person confirms on a page of AuthZero. Show them the address, wait, then call again with exactly the same details. `get_overview` has the names of the applications.
 
 Without the tools, the person does this in the console, under **Resources**.
 
@@ -36,13 +36,13 @@ Without the tools, the person does this in the console, under **Resources**.
 Discovery:
 
 - [ ] Serve the metadata document without a token at the well-known address. For `https://mcp.example.com/mcp` that is `https://mcp.example.com/.well-known/oauth-protected-resource/mcp`: the path of the identifier comes after the well-known part.
-- [ ] `resource` is exactly the identifier, `authorization_servers` has the issuer of the tenant, `scopes_supported` the scopes, and `bearer_methods_supported` is `["header"]`.
+- [ ] `resource` is exactly the identifier, `authorization_servers` has the issuer of the application, `scopes_supported` the scopes, and `bearer_methods_supported` is `["header"]`.
 - [ ] Answer a call without a valid token with `401` and `WWW-Authenticate: Bearer resource_metadata="…"`. This has to be a real HTTP status, not an error inside a JSON-RPC answer. Without it no client starts the sign-in.
 
 The check, on every request and also after `initialize`:
 
 - [ ] Signature with a key from `jwks_uri` in `ISSUER/.well-known/oauth-authorization-server`, kept for some minutes and read again when a key is unknown; `typ` is `at+jwt`, and only the algorithm of this API: `ES256` unless it was changed.
-- [ ] `iss` is the tenant, `exp` has not passed, `aud` is exactly the identifier.
+- [ ] `iss` is the application, `exp` has not passed, `aud` is exactly the identifier.
 - [ ] Refuse a token with `cnf.jkt` unless the DPoP proof is checked too.
 - [ ] Refuse a request whose `Origin` header names a site you do not expect.
 - [ ] An MCP session ID is not a sign-in. Bind it to `sub` and `client_id`, or keep no session.
@@ -50,8 +50,8 @@ The check, on every request and also after `initialize`:
 For each tool:
 
 - [ ] Let any valid token call `initialize` and `tools/list`, unless the names of the tools are a secret themselves. Check the scope before a tool runs. One scope does not include another. If it is missing, answer `403` with `error="insufficient_scope"`, the scope and `resource_metadata`, so that the client can ask the person for more.
-- [ ] Check what the person may do, not only what the client may ask. A scope limits the application and gives the person nothing. Ask AuthZero for each tool: https://developers.authzero.dev/clearance/tools.md has the setup and the question. The server needs a service client of its own for it.
-- [ ] Use `sub` and `org_id` from the token to choose the data. Never take a user or a customer from the arguments of the tool. A token without `org_id` belongs to no organization: refuse it if the data belongs to organizations.
+- [ ] Check what the person may do, not only what the client may ask. A scope limits the client and gives the person nothing. Ask AuthZero for each tool: https://developers.authzero.dev/clearance/tools.md has the setup and the question. The server needs a service client of its own for it.
+- [ ] Use `sub` and `tenant_id` from the token to choose the data. Never take a user or a customer from the arguments of the tool. A token without `tenant_id` belongs to no tenant: refuse it if the data belongs to tenants.
 - [ ] Say in the annotations of the tool whether it only reads.
 - [ ] Before a tool deletes, pays or sends, ask a person to confirm, step 3 of https://developers.authzero.dev/clearance/tools.md. That yes covers the tool, not its arguments, and the page says how to cover one exact request.
 
@@ -59,7 +59,7 @@ Never pass the token on to another service. It was issued for this server only. 
 
 ## 5. Let clients in
 
-A new tenant admits no client that was not registered. MCP clients identify themselves with a public metadata document, so the person has to set the admission policy in the console, under **Admission**: the mode `domains` with the domains they trust, such as `claude.ai`. The mode `any` is for development only.
+A new application admits no client that was not registered. MCP clients identify themselves with a public metadata document, so the person has to set the admission policy in the console, under **Admission**: the mode `domains` with the domains they trust, such as `claude.ai`. The mode `any` is for development only.
 
 ## 6. Show that it works
 

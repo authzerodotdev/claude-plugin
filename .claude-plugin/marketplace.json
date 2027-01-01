@@ -6,7 +6,7 @@
     {
       "name": "authzero",
       "source": "./",
-      "description": "Add sign-in to an application, protect an MCP server, and find out who can reach what in your AuthZero tenants.",
+      "description": "Add sign-in to a client, protect an MCP server, and find out who can reach what in your AuthZero applications.",
       "category": "security"
     }
   ]

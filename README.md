@@ -13,16 +13,16 @@ In Claude Code:
 /plugin install authzero@authzero
 ```
 
-Then run `/mcp`, choose **authzero** and sign in. You choose one account and what Claude may do in it.
+Then run `/mcp`, choose **authzero** and sign in. You choose one organization and what Claude may do in it.
 
 ## What it can do
 
 | Skill | Ask for example |
 | --- | --- |
-| `add-sign-in` | "Add sign-in with AuthZero to this application." |
+| `add-sign-in` | "Add sign-in with AuthZero to this client." |
 | `protect-mcp-server` | "Protect this MCP server with AuthZero." |
 | `explain-access` | "Why can this person not open invoices?" |
-| `look-into-alert` | "Look into the open findings of the production tenant." |
+| `look-into-alert` | "Look into the open findings of the production application." |
 | `review-agent` | "What can this agent reach, and what does it not need?" |
 
 Claude chooses the skill by itself. To start one yourself, type `/authzero:` and its name.
@@ -30,11 +30,11 @@ Claude chooses the skill by itself. To start one yourself, type `/authzero:` and
 ## What it may do with your data
 
 - The plugin has no program that runs on your computer. It has instructions for Claude and the address of one server, `https://mcp.authzero.dev/mcp`.
-- Claude sees only the account that you chose, only what your own role allows, and only the scopes that you allowed.
+- Claude sees only the organization that you chose, only what your own role allows, and only the scopes that you allowed.
 - Seven tools only read. Three can change something, and each change waits until you confirm it on a page of AuthZero.
 - No tool returns a password, a secret, a token or a key.
 - What the tools return goes into your conversation with Claude. This can include names and email addresses of your users.
-- Every call is recorded in the security events of the tenant and kept for 30 days. The [privacy page](https://authzero.dev/privacy) says the rest.
+- Every call is recorded in the security events of the application and kept for 30 days. The [privacy page](https://authzero.dev/privacy) says the rest.
 
 To end the access, open [your account](https://console.authzero.dev/account) and withdraw it there. Removing the plugin from Claude does not end it.
 

@@ -1,6 +1,6 @@
 ---
 name: look-into-alert
-description: Looks into a security alert, finding or suspicious sign-in in an AuthZero tenant - what happened, who is affected, whether it succeeded and what to do now. Use when somebody asks about a finding, an attack, many failed sign-ins, a strange login, a leaked secret, or wants to know what happened in a tenant at a certain time.
+description: Looks into a security alert, finding or suspicious sign-in in an AuthZero application - what happened, who is affected, whether it succeeded and what to do now. Use when somebody asks about a finding, an attack, many failed sign-ins, a strange login, a leaked secret, or wants to know what happened in an application at a certain time.
 ---
 
 # Look into an alert
@@ -15,7 +15,7 @@ The question that matters is almost always the same: **did it work?** Many faile
 
 ## 1. Find the alert
 
-`get_overview` shows which tenants have open findings. Then `search_activity` with `kind: findings`. A finding has its rule, how many events it has, the first and last time, and in `user_content.key` what the events share: an address, a person or a target.
+`get_overview` shows which applications have open findings. Then `search_activity` with `kind: findings`. A finding has its rule, how many events it has, the first and last time, and in `user_content.key` what the events share: an address, a person or a target.
 
 If several are open, take the highest severity first and look for ones that share a key or a time. They may be one case.
 
@@ -43,9 +43,9 @@ If several are open, take the highest severity first and look for ones that shar
 
 For each person or agent that may be in other hands:
 
-- `inspect` them: open sessions with method and start, applications they allowed, organizations and roles.
+- `inspect` them: open sessions with method and start, clients they allowed, tenants and roles.
 - For an agent: everything in `reaches` with `state: works`, and credentials that are `lasting` and `held_by: agent`. Those can be copied.
-- Events caused by them since the first suspicious moment, above all changes: new applications, members, secrets, connections, webhooks.
+- Events caused by them since the first suspicious moment, above all changes: new clients, members, secrets, connections, webhooks.
 
 ## 5. Report
 

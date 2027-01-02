@@ -47,3 +47,5 @@ If you host AuthZero yourself, add your own server instead: `claude mcp add --tr
 ## Help
 
 [Documentation](https://developers.authzero.dev/claude-plugin) · [isroil@authzero.dev](mailto:isroil@authzero.dev) for questions and security reports. The license is [Apache 2.0](LICENSE).
+
+[![M8ven Score](https://m8ven.ai/badge/mcp/authzerodotdev-claude-plugin-d9spu3?v=17ab3653a70cdf743e230c830010feb9)](https://m8ven.ai/mcp/authzerodotdev-claude-plugin-d9spu3?s=readme)
